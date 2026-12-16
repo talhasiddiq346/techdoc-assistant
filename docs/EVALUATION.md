@@ -27,7 +27,7 @@ Report mean ± std per condition and a short error analysis.
 ```bash
 for p in eval/*/; do
   python3 cli.py "$p" --provider offline   -o out/B_$(basename $p).md --eval
-  python3 cli.py "$p" --provider anthropic -o out/C_$(basename $p).md --eval
+  python3 cli.py "$p" --provider openai -o out/C_$(basename $p).md --eval
 done
 ```
 Fill the results table (condition × metric) in the final report.

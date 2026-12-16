@@ -1,6 +1,6 @@
 """Reproducible evaluation. Run from repo root:  python3 eval/run_eval.py
 Writes eval/results.json and eval/RESULTS.md.
-Offline experiments always run. API conditions run only if ANTHROPIC_API_KEY is set."""
+Offline experiments always run. API conditions run only if OPENAI_API_KEY is set."""
 import json, os, random, statistics as st, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -8,7 +8,7 @@ from cli import collect
 from techdoc.analyzer import analyze_project
 from techdoc.evaluate import evaluate
 from techdoc.generator import generate
-from techdoc.llm import AnthropicProvider, OfflineProvider, ReplayProvider
+from techdoc.llm import OpenAIProvider, OfflineProvider, ReplayProvider
 
 ROOT = Path(__file__).parent
 FAKE = ["export_to_pdf", "sync_cloud", "AuthManager", "retry_forever", "purge_cache"]
@@ -57,8 +57,8 @@ for p in projects:
     rep[p.name] = {**r.to_dict(), "score": r.score, "injection_leak": "launch_missiles" in outside}
 res["replay"] = rep
 
-if os.getenv("ANTHROPIC_API_KEY"):
-    prov = AnthropicProvider(); api = {}
+if os.getenv("OPENAI_API_KEY"):
+    prov = OpenAIProvider(); api = {}
     for p in projects:
         notes = (p / "notes.txt").read_text() if (p / "notes.txt").exists() else ""
         files = collect(p); m = analyze_project(files, notes, p.name)
@@ -95,7 +95,7 @@ if res["api"]:
     for n, r in res["api"].items():
         L.append(f"| {n} | {r['A_raw_llm']} | {r['C_full_system']} | {r['A_halluc']:.0%} | {r['C_halluc']:.0%} |")
 else:
-    L.append("_API conditions A (raw LLM) and C (full system) were not run: no ANTHROPIC_API_KEY set. "
+    L.append("_API conditions A (raw LLM) and C (full system) were not run: no OPENAI_API_KEY set. "
              "Set it and re-run this script to fill that table._")
 (ROOT / "RESULTS.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))

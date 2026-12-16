@@ -1,7 +1,7 @@
 """Command-line interface.
 
   python cli.py samples/sample_project -o DOCS.md
-  python cli.py mycode.py --notes notes.txt --provider anthropic
+  python cli.py mycode.py --notes notes.txt --provider openai
 """
 import argparse
 import json
@@ -32,7 +32,7 @@ def main(argv=None) -> int:
     ap.add_argument("path", help="source file or project folder")
     ap.add_argument("--notes", help="text file with project notes")
     ap.add_argument("--name", help="project name (default: folder name)")
-    ap.add_argument("--provider", choices=["auto", "offline", "anthropic"], default="auto")
+    ap.add_argument("--provider", choices=["auto", "offline", "openai"], default="auto")
     ap.add_argument("-o", "--output", help="write Markdown here (default: stdout)")
     ap.add_argument("--eval", action="store_true", help="print evaluation report to stderr")
     a = ap.parse_args(argv)

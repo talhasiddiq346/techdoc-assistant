@@ -35,32 +35,6 @@ class OfflineProvider(Provider):
         raise RuntimeError("OfflineProvider cannot complete prompts")
 
 
-class AnthropicProvider(Provider):
-    name = "anthropic"
-
-    def __init__(self, model: str | None = None, api_key: str | None = None):
-        try:
-            import anthropic
-        except ImportError as e:  # pragma: no cover
-            raise RuntimeError("Install the SDK: pip install anthropic") from e
-        key = api_key or os.getenv("ANTHROPIC_API_KEY")
-        if not key:
-            raise RuntimeError("ANTHROPIC_API_KEY is not set")
-        self.client = anthropic.Anthropic(api_key=key)
-        self.model = model or os.getenv("TECHDOC_MODEL", "claude-sonnet-5-5")
-        self.input_tokens = 0
-        self.output_tokens = 0
-
-    def complete(self, system: str, prompt: str, max_tokens: int = 1200) -> str:
-        r = self.client.messages.create(
-            model=self.model, max_tokens=max_tokens, system=system,
-            messages=[{"role": "user", "content": redact(prompt)[:MAX_INPUT_CHARS]}],
-        )
-        self.input_tokens += r.usage.input_tokens
-        self.output_tokens += r.usage.output_tokens
-        return "".join(b.text for b in r.content if b.type == "text").strip()
-
-
 class OpenAIProvider(Provider):
     """OpenAI Chat Completions via plain HTTPS (no extra package needed)."""
     name = "openai"
@@ -151,10 +125,6 @@ def get_provider(kind: str = "auto") -> Provider:
         return OfflineProvider()
     if kind in ("openai", "auto") and os.getenv("OPENAI_API_KEY"):
         return OpenAIProvider()
-    if kind in ("anthropic", "auto") and os.getenv("ANTHROPIC_API_KEY"):
-        return AnthropicProvider()
     if kind == "openai":
         raise RuntimeError("OPENAI_API_KEY is not set")
-    if kind == "anthropic":
-        raise RuntimeError("ANTHROPIC_API_KEY is not set")
     return OfflineProvider()

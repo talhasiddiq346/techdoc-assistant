@@ -80,7 +80,7 @@ appeared in **0** of 6 generated documents outside the user's quoted notes, and 
   request was explicitly declined in the `undocumented` overview. **Caveat:** the text was written knowing the facts and the
   metrics, so this shows the pipeline and evaluator handle LLM-style prose correctly. It is not an independent measurement of API model behaviour.
 - **Condition A (raw LLM prompt) was not evaluated.** A baseline written by us would be biased (we know which mistakes
-  the metrics detect), so we report no numbers for it. `eval/run_eval.py` runs A and C against the real API when `ANTHROPIC_API_KEY`
+  the metrics detect), so we report no numbers for it. `eval/run_eval.py` runs A and C against the real API when `OPENAI_API_KEY`
   is set; that is the remaining experiment, and we make no claim about it.
 - Small test set (6 projects); no human rating study was conducted.
 

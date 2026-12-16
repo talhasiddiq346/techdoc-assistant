@@ -27,8 +27,8 @@ python3 cli.py samples/sample_project --notes samples/sample_project/notes.txt -
 
 # AI mode + web UI
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=...        # optional; model override: TECHDOC_MODEL
-python3 cli.py samples/sample_project --provider anthropic --eval
+export OPENAI_API_KEY=...           # optional; model override: TECHDOC_OPENAI_MODEL
+python3 cli.py samples/sample_project --provider openai --eval
 streamlit run app.py
 ```
 
@@ -36,7 +36,7 @@ streamlit run app.py
 | Path | Purpose |
 |---|---|
 | `techdoc/analyzer.py` | Source → structured `ProjectModel` |
-| `techdoc/llm.py` | Providers (Anthropic, offline), secret redaction, input cap |
+| `techdoc/llm.py` | Providers (OpenAI, offline), secret redaction, input cap |
 | `techdoc/generator.py` | Prompts, templates, Markdown assembly, graceful fallback |
 | `techdoc/evaluate.py` | Quality metrics |
 | `app.py`, `cli.py` | Streamlit UI and command line |
@@ -47,7 +47,7 @@ streamlit run app.py
 
 ## Disclosure (per course policy)
 The system is **API-based + RAG-free grounded generation**: it uses an existing foundation model
-(Claude via API). No model was trained or fine-tuned. Our own contribution is the analysis
+(OpenAI GPT via API). No model was trained or fine-tuned. Our own contribution is the analysis
 pipeline, grounding/prompting, evaluation harness, security controls and UI.
 
 ## Limitations
@@ -55,6 +55,6 @@ Deep analysis is Python-only (JS/TS is best-effort); parameter *descriptions* co
 docstrings, so undocumented code gets thinner docs; dependency names are inferred from imports.
 
 ## API key setup
-Local: `cp .env.example .env`, paste your key after `OPENAI_API_KEY=` (Anthropic also supported) (the `.env` file is git-ignored).
+Local: `cp .env.example .env`, paste your key after `OPENAI_API_KEY=` (the `.env` file is git-ignored).
 Streamlit Community Cloud: deploy `app.py`, then App → Settings → Secrets and add
 `OPENAI_API_KEY = "your-key"` (see `.streamlit/secrets.toml.example`). Never commit a real key.

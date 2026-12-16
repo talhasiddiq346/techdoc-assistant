@@ -10,16 +10,15 @@ try:  # local .env support (optional)
 except ImportError:
     pass
 try:  # Streamlit Cloud: Settings -> Secrets
-    for _k in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
-        if _k in st.secrets and not os.getenv(_k):
-            os.environ[_k] = st.secrets[_k]
+    if "OPENAI_API_KEY" in st.secrets and not os.getenv("OPENAI_API_KEY"):
+        os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
 except Exception:
     pass
 
 from techdoc.analyzer import analyze_project
 from techdoc.evaluate import evaluate
 from techdoc.generator import generate
-from techdoc.llm import get_provider, AnthropicProvider, OpenAIProvider, SessionProvider
+from techdoc.llm import get_provider, OpenAIProvider, SessionProvider
 import os
 
 # Team members shown in the UI. Fill in the ID (roll number) for each, e.g. "BSCS-2022-001".
@@ -41,15 +40,8 @@ st.markdown("Project by " + _team_line() + " &nbsp;|&nbsp; GenAI / LLM Developme
 
 with st.sidebar:
     st.header("Settings")
-    mode = st.radio("Generation mode", ["Offline (templates, no API)", "AI (OpenAI)"] + (["AI (Claude in this session, no key)"] if os.getenv("TECHDOC_DEV") else []) + ["AI (Anthropic API)"])
-    key = ""
-    if mode == "AI (OpenAI)":
-        key = st.text_input("OpenAI API key", type="password", value=os.getenv("OPENAI_API_KEY", ""),
-                            help="Or put OPENAI_API_KEY in the .env file. Secrets in your code are redacted before sending.")
-    if mode == "AI (Anthropic API)":
-        key = st.text_input("Anthropic API key", type="password",
-                            value=os.getenv("ANTHROPIC_API_KEY", ""),
-                            help="Used only for this session. Secrets in your code are redacted before sending.")
+    st.caption("Powered by OpenAI GPT")
+    mode = "AI (Claude in this session, no key)" if os.getenv("TECHDOC_DEV") else "AI (OpenAI)"
     name = st.text_input("Project name", "my-project", key="pname")
     st.divider()
     st.caption("Team")
@@ -85,9 +77,11 @@ if st.button("Generate documentation", type="primary"):
     model = analyze_project(files, notes, name)
     try:
         if mode == "AI (OpenAI)":
-            prov = OpenAIProvider(api_key=key or None)
-        elif mode == "AI (Anthropic API)":
-            prov = AnthropicProvider(api_key=key)
+            if os.getenv("OPENAI_API_KEY"):
+                prov = OpenAIProvider()
+            else:
+                st.warning("OpenAI key is not configured on the server, so the built-in template engine was used.")
+                prov = get_provider("offline")
         elif mode.startswith("AI (Claude"):
             prov = SessionProvider(".queue")
         else:
