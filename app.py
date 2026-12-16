@@ -22,10 +22,22 @@ from techdoc.generator import generate
 from techdoc.llm import get_provider, AnthropicProvider, OpenAIProvider, SessionProvider
 import os
 
+# Team members shown in the UI. Fill in the ID (roll number) for each, e.g. "BSCS-2022-001".
+TEAM = [
+    {"name": "Talha Siddiq", "id": ""},
+    {"name": "Muhammad Fawwad Ahmed", "id": ""},
+]
+
+
+def _team_line() -> str:
+    return " · ".join(f"**{m['name']}**" + (f" ({m['id']})" if m["id"] else "") for m in TEAM)
+
+
 st.set_page_config(page_title="AI Technical Documentation Assistant", page_icon="📝", layout="wide")
 st.title("📝 AI-Powered Technical Documentation Assistant")
 st.caption("Turn source code and project notes into structured documentation: "
            "API descriptions, installation instructions and usage guides.")
+st.markdown("Project by " + _team_line() + " &nbsp;|&nbsp; GenAI / LLM Development, Category I, Project #9")
 
 with st.sidebar:
     st.header("Settings")
@@ -39,6 +51,10 @@ with st.sidebar:
                             value=os.getenv("ANTHROPIC_API_KEY", ""),
                             help="Used only for this session. Secrets in your code are redacted before sending.")
     name = st.text_input("Project name", "my-project", key="pname")
+    st.divider()
+    st.caption("Team")
+    for m in TEAM:
+        st.caption(f"• {m['name']}" + (f" — {m['id']}" if m["id"] else ""))
 
 uploads = st.file_uploader("Upload source files (.py, .js, .ts)", accept_multiple_files=True,
                            type=["py", "js", "ts", "jsx", "tsx", "mjs"])
