@@ -38,12 +38,26 @@ with st.sidebar:
         key = st.text_input("Anthropic API key", type="password",
                             value=os.getenv("ANTHROPIC_API_KEY", ""),
                             help="Used only for this session. Secrets in your code are redacted before sending.")
-    name = st.text_input("Project name", "my-project")
+    name = st.text_input("Project name", "my-project", key="pname")
 
 uploads = st.file_uploader("Upload source files (.py, .js, .ts)", accept_multiple_files=True,
                            type=["py", "js", "ts", "jsx", "tsx", "mjs"])
-pasted = st.text_area("…or paste Python code", height=180)
-notes = st.text_area("Project notes / informal description (optional)", height=120)
+from pathlib import Path
+
+_SAMPLE = Path(__file__).parent / "samples" / "sample_project" / "app.py"
+
+
+def _load_sample():
+    st.session_state["pasted"] = _SAMPLE.read_text(encoding="utf-8") if _SAMPLE.exists() else ""
+    st.session_state["notes"] = ("Task Tracker is a small internal service the support team uses "
+                                 "to track follow-ups. Runs on port 8000 with uvicorn.")
+    st.session_state["pname"] = "task-tracker"
+
+
+st.button("✨ Load sample project", on_click=_load_sample,
+          help="Fills in example code and notes so you can try the tool in one click.")
+pasted = st.text_area("…or paste Python code", height=180, key="pasted")
+notes = st.text_area("Project notes / informal description (optional)", height=120, key="notes")
 
 if st.button("Generate documentation", type="primary"):
     files = {u.name: u.getvalue().decode("utf-8", "replace") for u in uploads}
