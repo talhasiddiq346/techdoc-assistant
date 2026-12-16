@@ -24,8 +24,8 @@ import os
 
 # Team members shown in the UI. Fill in the ID (roll number) for each, e.g. "BSCS-2022-001".
 TEAM = [
-    {"name": "Talha Siddiq", "id": ""},
-    {"name": "Muhammad Fawwad Ahmed", "id": ""},
+    {"name": "Talha Siddiq", "id": "B04-0923-000038"},
+    {"name": "Muhammad Fawwad Ahmed", "id": "B04-0923-000043"},
 ]
 
 
