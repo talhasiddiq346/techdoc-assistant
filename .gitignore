@@ -1,0 +1,7 @@
+.env
+.queue/
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.claude/

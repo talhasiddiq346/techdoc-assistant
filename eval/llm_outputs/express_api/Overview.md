@@ -1,0 +1,1 @@
+`server.js` is a JavaScript HTTP service with a `/users` resource (list, create, delete) and two helper functions, `fetchUser` and `hashPassword`. The listening port is read from the `PORT` environment variable.

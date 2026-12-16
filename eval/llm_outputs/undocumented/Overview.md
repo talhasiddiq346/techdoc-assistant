@@ -1,0 +1,1 @@
+`lib.py` contains two functions, `a` and `b`, and a class `C` with methods `d` and `e`. No docstrings are present, so their purpose is not specified in the source. The notes describe it as tiny math/sorting helpers.

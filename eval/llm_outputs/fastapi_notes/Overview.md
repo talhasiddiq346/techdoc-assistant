@@ -1,0 +1,1 @@
+Task Tracker is a small internal service the support team uses to track follow-ups. It exposes `list_tasks`, `create_task` and `delete_task` over HTTP and stores data through the `TaskStore` class in a local SQLite file.

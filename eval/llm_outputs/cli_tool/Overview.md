@@ -1,0 +1,1 @@
+`main.py` is a small Python command-line tool that downloads a file from a URL. It provides a `download` function and a `main` entry point that reads the URL and options from the command line and an access token from the environment.
