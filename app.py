@@ -40,7 +40,6 @@ st.markdown("Project by " + _team_line() + " &nbsp;|&nbsp; GenAI / LLM Developme
 
 with st.sidebar:
     st.header("Settings")
-    st.caption("Powered by OpenAI GPT")
     mode = "AI (Claude in this session, no key)" if os.getenv("TECHDOC_DEV") else "AI (OpenAI)"
     name = st.text_input("Project name", "my-project", key="pname")
     st.divider()
@@ -80,7 +79,7 @@ if st.button("Generate documentation", type="primary"):
             if os.getenv("OPENAI_API_KEY"):
                 prov = OpenAIProvider()
             else:
-                st.warning("OpenAI key is not configured on the server, so the built-in template engine was used.")
+                st.warning("The AI service is not configured on the server, so the built-in engine was used.")
                 prov = get_provider("offline")
         elif mode.startswith("AI (Claude"):
             prov = SessionProvider(".queue")
@@ -107,6 +106,5 @@ if st.button("Generate documentation", type="primary"):
         c[3].metric("Docstring ratio", f"{rep.docstring_ratio:.0%}")
         if rep.unsupported:
             st.warning("Identifiers in the docs that do not exist in the source: " + ", ".join(rep.unsupported))
-        st.caption(f"Provider: {res.provider}")
     with tab_facts:
         st.json(model.to_dict())
