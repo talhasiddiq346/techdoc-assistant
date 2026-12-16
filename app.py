@@ -63,7 +63,7 @@ def _load_sample():
 
 st.button("✨ Load sample project", on_click=_load_sample,
           help="Fills in example code and notes so you can try the tool in one click.")
-pasted = st.text_area("…or paste Python code", height=180, key="pasted")
+pasted = st.text_area("…or paste code here", height=180, key="pasted")
 notes = st.text_area("Project notes / informal description (optional)", height=120, key="notes")
 
 if st.button("Generate documentation", type="primary"):
